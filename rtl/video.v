@@ -38,11 +38,12 @@ wire a4d_to_e4e;
 ls86 a4d(_hsync, _vsync, a4d_to_e4e);
 ls04 e4e(a4d_to_e4e, sync_2_2k);
 
+// FES: declare signals before first use for Quartus Pro.
+wire g1b_out;
 wire f2b_to_e4f;
 ls25 f2b(pad1, net, pad2, g1b_out, 1'b1, f2b_to_e4f);
 ls04 e4f(f2b_to_e4f, pads_net_1k);
 
-wire g1b_out;
 ls02 g1b(_hvid, _vvid, g1b_out);
 
 ls00 g3a(pad2, g1b_out, _hit2);

@@ -34,13 +34,14 @@ module ball_vertical_counter
     output wire vball16, vball32, vball240, _vvid, vvid
 );
 
+// FES: declare signals before first use for Quartus Pro.
+wire b2b_out;
 wire b3_carry, /* verilator lint_off UNUSED */ b3qa, b3qb /* verilator lint_on UNUSED */, b3qc, b3qd;
 dm9316 b3(_hsync, 1'b1, ab, bb, cb, db, b2b_out, 1'b1, _vblank, b3qa, b3qb, b3qc, b3qd, b3_carry);
 
 wire a3_carry, a3qa, a3qb, /* verilator lint_off UNUSED */ a3qc, a3qd /* verilator lint_on UNUSED */;
 dm9316 a3(_hsync, 1'b1, 1'b0, 1'b0, 1'b0, 1'b0, b2b_out, b3_carry, 1'b1, a3qa, a3qb, a3qc, a3qd, a3_carry);
 
-wire b2b_out;
 ls00 b2b(a3_carry, b3_carry, b2b_out);
 
 wire e2b_out;

@@ -44,6 +44,8 @@ ls00 e6a(e6b_out, e6b_out, e6a_out);
 wire f4_out;
 timer #(7_159_000, 1700) f4(clk7_159, e6a_out, f4_out);
 
+// FES: declare signals before first use for Quartus Pro.
+reg running, coin_sw_old, stop_g_old;
 wire _run;
 wire e5a_out;
 ls27 e5a(_run, stop_g, f4_out, e5a_out);
@@ -56,8 +58,6 @@ ls04 d1b(_attract, attract);
 
 assign srst = coin_sw;
 assign _srst = ~srst;
-
-reg running, coin_sw_old, stop_g_old;
 
 initial begin
   running = 1'b0;

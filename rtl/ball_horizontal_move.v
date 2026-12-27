@@ -34,13 +34,14 @@ module ball_horizontal_move
     output wire move
 );
 
+// FES: declare signals before first use for Quartus Pro.
+wire e1c_out;
 wire e1d_to_f1;
 ls00 e1d(e1c_out, hit_sound, e1d_to_f1);
 
 wire unused2, unused3, qc, qd;
 ls93 f1(e1d_to_f1, 1'b0, rst_speed, rst_speed, unused2, unused3, qc, qd);
 
-wire e1c_out;
 ls00 e1c(qc, qd, e1c_out);
 
 wire g1d_to_h1a;

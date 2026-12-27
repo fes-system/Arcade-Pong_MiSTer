@@ -34,16 +34,17 @@ module paddle
     output wire b, c, d, _vpad
 );
 
+// FES: declare signals before first use for Quartus Pro.
+wire a7a_b_out;
+wire a9_b9_out;
+reg trigger;
 wire b7b_c_out;
 ls00 b7b_c(_hsync, a7a_b_out, b7b_c_out);
 
 wire a8_9_qa, a8_9_qb, a8_9_qc, a8_9_qd;
 ls93 a8_9(b7b_c_out, 1'b0, a9_b9_out, a9_b9_out, a8_9_qa, a8_9_qb, a8_9_qc, a8_9_qd);
 
-wire a7a_b_out;
 ls20 a7a_b(a8_9_qa, a8_9_qb, a8_9_qc, a8_9_qd, a7a_b_out);
-
-wire a9_b9_out;
 
 wire c9a_b_out;
 ls04 c9a_b(a9_b9_out, c9a_b_out);
@@ -60,7 +61,6 @@ assign a9_b9_out = trigger;
 
 // Simulate 555 timer to position paddle vertical position
 reg [8:0] counter;
-reg trigger;
 
 always @(negedge _hsync) begin
     if (counter > 9'd0) begin

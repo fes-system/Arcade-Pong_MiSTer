@@ -59,6 +59,9 @@ not(_en_t, en_t);
 wire a1;
 nor(a1, load, _en_p, _en_t);
 
+// FES: declare signals before first use for Quartus Pro.
+wire c1, c2, c3, c4, c5, c6, c7, c8;
+wire _qa, _qb, _qc, _qd;
 wire b1, b2, bb3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16;
 and(b1, qa, a1);
 and(b2, load, c2);
@@ -77,7 +80,6 @@ and(b14, load, c8);
 and(b15, d, load);
 and(b16, a1, qa, qb, qc, _qd);
 
-wire c1, c2, c3, c4, c5, c6, c7, c8;
 nor(c1, b1, b2);
 nor(c2, bb3, b4);
 nor(c3, b5, b6);
@@ -89,7 +91,6 @@ nor(c8, b15, b16);
 
 nor(carry, _qd, _qc, _qb, _qa, _en_t);
 
-wire _qa, _qb, _qc, _qd;
 png_jkff ff1(_clk, ~c2, ~c1, 1'b1, _clr, qa, _qa);
 png_jkff ff2(_clk, ~c4, ~c3, 1'b1, _clr, qb, _qb);
 png_jkff ff3(_clk, ~c6, ~c5, 1'b1, _clr, qc, _qc);
