@@ -42,6 +42,7 @@ with `dm9316_tb` in the top, source filename and executable.
 `paired_tb.sv` compares the whole board with fork commit `baae85bed895963ab85d27e0cc74472876384281`,
 including adaptive paddles and collision counts. `hsync_tb.sv` checks the
 predicted sync edges and paddle control changes just after the sampling edge.
+`h7_tb.sv` compares the horizontal-ball counter and carry-driven state.
 `vball_tb.sv` checks the predicted high-counter carry and sound collision priority. With that commit extracted into
 an owned `REF` folder, and owned empty `REFNS` and `OUT` folders:
 
@@ -61,3 +62,6 @@ To run the sync and paddle boundary check, use the same paired command with
 
 The sync command also runs the ball carry check: use `vball_tb` in the top,
 source filename and executable.
+
+The paired command also runs the horizontal-ball component check: use `h7_tb`
+in the top, source filename and executable.

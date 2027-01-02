@@ -44,8 +44,14 @@ dm9316 g7(clk7_159, _clr, aa, ba, 1'b0, 1'b1, _load, 1'b1, _hblank, qa, qb, qc, 
 wire /* verilator lint_off UNUSED */ qa2, qb2, qc2, qd2 /* verilator lint_on UNUSED */;
 dm9316 h7(clk7_159, _clr, 1'b0, 1'b0, 1'b0, 1'b1, _load, g7_carry, 1'b1, qa2, qb2, qc2, qd2, h7_carry);
 
-wire unused, g6b_out;
-ls107 g6b(h7_carry, _clr, 1'b1, 1'b1, g6b_out, unused);
+// At a master edge the carry falls when the full counter loads or advances.
+// Toggle on that edge rather than using the carry as another clock.
+reg g6b_out = 1'b0;
+wire h7_carry_fall = h7_carry && (!_load || g7_carry);
+always @(posedge clk7_159 or negedge _clr) begin
+    if (!_clr) g6b_out <= 1'b0;
+    else if (h7_carry_fall) g6b_out <= ~g6b_out;
+end
 
 ls10 g5c(h7_carry, g7_carry, g6b_out, _load);
 ls20 h6b(qc, qd, h7_carry, g6b_out, _hvid);
