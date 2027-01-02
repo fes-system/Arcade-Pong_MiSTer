@@ -4,7 +4,8 @@
 and both score counters, including 11- and 15-point game-over thresholds.
 `clocking_tb.sv` compares the vertical counter, paddle H3A, and ball-motion
 state with their original event-clock circuits across frame resets and changing
-inputs.
+inputs. `vblank_tb.sv` compares the two vblank-driven state elements with the
+original 74LS107 model across blanking transitions and asynchronous resets.
 Run it with Verilator through the FES queue, with `FES` naming a FES checkout
 and `OUT` an owned scratch directory:
 
@@ -31,3 +32,6 @@ python3 "$FES/sources/misteross/scripts/verilator_jobs.py" run --stay --jobs 2 \
     "$2/Vclocking_tb"
   ' -- "$PWD" "$OUT"
 ```
+
+The same command runs the vertical-blank comparison: replace `clocking_tb`
+with `vblank_tb` in the top, source filename and executable.

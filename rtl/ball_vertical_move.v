@@ -30,7 +30,7 @@
 
 module ball_vertical_move
 (
-    input wire vvid, vblank, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit,
+    input wire clk7_159, vblank_fall, vvid, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit,
     output wire ab, bb, cb, db
 );
 
@@ -55,8 +55,12 @@ ls74 a5a(hit, a6b_out, d1c_out, 1'b1, a5a_q, a5a__q);
 wire a5b_q, /* verilator lint_off UNUSED */ a5b__q /* verilator lint_on UNUSED */;
 ls74 a5b(hit, a6a_out, d1c_out, 1'b1, a5b_q, a5b__q);
 
-wire a2a_q, a2a__q;
-ls107 a2a(vblank, _hit, vvid, vvid, a2a_q, a2a__q);
+reg a2a_q = 1'b0;
+wire a2a__q = ~a2a_q;
+always @(posedge clk7_159 or negedge _hit) begin
+    if (!_hit) a2a_q <= 1'b0;
+    else if (vblank_fall && vvid) a2a_q <= ~a2a_q;
+end
 
 wire b6a_out;
 ls50 b6a(a2a_q, b5a_q, a2a__q, b5a__q, b6a_out);

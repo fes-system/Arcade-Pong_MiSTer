@@ -16,5 +16,7 @@ Launch with the Pong MRA and use Start to play.
 - The vertical counter, paddle H3A and horizontal ball-motion state use
   master-clock enables in place of selected derived clocks. Their original
   event-clock behavior is checked in `sim/clocking_tb.sv`.
+- Two vertical-blank-driven sound and ball state elements use the master
+  clock with a blank-transition enable, checked in `sim/vblank_tb.sv`.
 - The analog gamepad interface supplies both paddles through each
   player's left stick. The MRA identifies the board and needs no ROM.

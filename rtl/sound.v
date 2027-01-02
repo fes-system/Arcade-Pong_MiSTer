@@ -30,7 +30,7 @@
 
 module sound
 (
-    input wire  clk7_159, _miss, v32, vball16, _hit, vball240, _serve, _vvid, vblank, vvid, vball32, _attract,
+    input wire  clk7_159, _miss, v32, vball16, _hit, vball240, _serve, vvid, vball32, _attract, vblank_fall,
     output wire sc, hit_sound, sound_out
 );
 
@@ -49,11 +49,11 @@ assign hit_sound = c2a__q;
 wire c3a_to_c4b;
 ls00 c3a(c2a__q, vball16, c3a_to_c4b);
 
-wire f3a_q;
-/* verilator lint_off UNUSED */  
-wire f3a__q;
-/* verilator lint_on UNUSED */  
-ls107 f3a(vblank, _serve, vvid, _vvid, f3a_q, f3a__q);
+reg f3a_q = 1'b0;
+always @(posedge clk7_159 or negedge _serve) begin
+    if (!_serve) f3a_q <= 1'b0;
+    else if (vblank_fall) f3a_q <= vvid;
+end
 
 wire c3b_to_c4b;
 ls00 c3b(vball32, f3a_q, c3b_to_c4b);
