@@ -30,13 +30,20 @@
 
 module hsync
 (
-    input wire  mclk, _hreset, h16, h32, h64,
-    output wire hblank, _hblank, _hsync
+    input wire  mclk, _hreset, h16, h32, h64, h32_toggle,
+    output wire hblank, _hblank, _hsync, hsync_rise, hsync_fall
 );
 
 // hack-hack: "and" with clock to simulate propagation delay of ripple counter...
 srlatch h5bc(~mclk, ~(h16 & h64), _hreset, _hblank, hblank);
 assign _hsync = ~(hblank & h32);
+// Predict the hsync transition at the falling master edge so consumers use
+// the same edge as the original event clock, with a timed clock enable.
+wire next_h32 = _hreset && (h32 ^ h32_toggle);
+wire next_hblank = !_hreset || (!(h16 && h64) && hblank);
+wire next_hsync_n = ~(next_hblank && next_h32);
+assign hsync_rise = !_hsync && next_hsync_n;
+assign hsync_fall = _hsync && !next_hsync_n;
 
 endmodule
 

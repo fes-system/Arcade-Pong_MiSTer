@@ -51,36 +51,13 @@ module ls93
 wire mr;
 assign mr = (mr1 & mr2);
 
+// FES: use one clocked counter instead of clocks made by ripple outputs.
+// Keep the asynchronous master reset and count on the same input edge.
 always @(negedge _cp0 or posedge mr) begin
-    if (mr == 1'b1) begin
-        q0 <= 1'b0;
-    end else begin
-        q0 <= ~q0;
-    end
-end
-
-always @(negedge q0 or posedge mr) begin
-    if (mr == 1'b1) begin
-        q1 <= 1'b0;
-    end else begin
-        q1 <= ~q1;
-    end
-end
-
-always @(negedge q1 or posedge mr) begin
-    if (mr == 1'b1) begin
-        q2 <= 1'b0;
-    end else begin
-        q2 <= ~q2;
-    end
-end
-
-always @(negedge q2 or posedge mr) begin
-    if (mr == 1'b1) begin
-        q3 <= 1'b0;
-    end else begin
-        q3 <= ~q3;
-    end
+    if (mr)
+        {q3, q2, q1, q0} <= 4'b0000;
+    else
+        {q3, q2, q1, q0} <= {q3, q2, q1, q0} + 4'b0001;
 end
 
 endmodule

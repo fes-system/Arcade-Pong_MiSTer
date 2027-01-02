@@ -1,0 +1,371 @@
+{
+  "expression": "GPL-2.0-or-later AND MIT",
+  "files": [
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (C) 2017 Sorgelig"
+      ],
+      "license": "GPL-2.0-or-later",
+      "path": "Arcade-Pong.sv"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ball_horizontal.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ball_horizontal_direction.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ball_horizontal_move.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ball_horizontal_video.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ball_vertical.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ball_vertical_counter.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ball_vertical_move.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/dm9316.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/game_control.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/hcounter.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/hsync.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls00.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls02.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls04.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls10.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls107.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls153.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls20.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls25.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls27.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls30.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls48.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls50.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls74.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls83.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls86.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls90.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/ls93.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/net.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/paddle.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/paddles.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/png_dff.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/png_jkff.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/pong.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/score.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/score_counters.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/score_counters_to_segments.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/score_segments_to_video.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/sound.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/srlatch.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/timer.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/vcounter.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/video.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2019 Richard Eng"
+      ],
+      "license": "MIT",
+      "path": "rtl/vsync.v"
+    }
+  ],
+  "format": 1,
+  "problems": [],
+  "project": "Arcade-Pong",
+  "root_licence_files": [
+    "LICENSE"
+  ]
+}

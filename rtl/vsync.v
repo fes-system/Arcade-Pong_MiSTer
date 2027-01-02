@@ -31,10 +31,12 @@
 module vsync
 (
     input wire  mclk, vreset, v4, v8, v16,
-    output wire vblank, _vblank, _vsync
+    output wire vblank, _vblank, _vsync, vblank_fall
 );
 
 srlatch f5cd(mclk, ~vreset, ~v16, vblank, _vblank);
+// The blanking latch clears on this master-clock edge.
+assign vblank_fall = vblank && !vreset && v16;
 assign _vsync = ~(vblank & v4 & ~v8);
 
 endmodule

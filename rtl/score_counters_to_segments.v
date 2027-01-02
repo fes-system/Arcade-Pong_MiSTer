@@ -40,6 +40,8 @@ wire c6_y1, c6_y2, d6_y1, d6_y2;
 ls153 c6(1'b0, 1'b0, h32, h64, 1'b1, s1a, 1'b1, s2a, _s1e, s1b, _s2e, s2b, c6_y1, c6_y2);
 ls153 d6(1'b0, 1'b0, h32, h64, _s1e, s1c, _s2e, s2c, _s1e, s1d, _s2e, s2d, d6_y1, d6_y2);
 
+// FES: declare signals before first use for Quartus Pro.
+wire f2a_out;
 ls48 c5(1'b1, 1'b1, d6_y2, d6_y1, c6_y2, c6_y1, f2a_out, a, b, c, d, e, f, g);
 
 wire e3a_out, e3b_out, e2c_out, e3c_out, d2c_out;
@@ -52,7 +54,6 @@ ls02 d2c(e3b_out, e3c_out, d2c_out);
 wire g1a_out;
 ls02 g1a(v32, v32, g1a_out);
 
-wire f2a_out;
 ls25 f2a(g1a_out, v64, v128, d2c_out, 1'b1, f2a_out);
 
 endmodule

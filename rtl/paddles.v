@@ -30,21 +30,24 @@
 
 module paddles
 (
-    input wire [7:0] paddle1_vpos, input wire [7:0] paddle2_vpos, input wire _hsync, _v256, _attract, h4, h128, h256, _h256,
+    input wire clk7_159, h4_rise, input wire [7:0] paddle1_vpos, input wire [7:0] paddle2_vpos, input wire hsync_rise, hsync_fall, _v256, _attract, h128, h256, _h256,
     output wire b1, c1, d1, pad1, b2, c2, d2, pad2 
 );
 
 wire _vpad1;
-paddle p1(paddle1_vpos, _hsync, _v256, b1, c1, d1, _vpad1);
+paddle p1(clk7_159, hsync_rise, hsync_fall, paddle1_vpos, _v256, b1, c1, d1, _vpad1);
 
 wire _vpad2;
-paddle p2(paddle2_vpos, _hsync, _v256, b2, c2, d2, _vpad2);
+paddle p2(clk7_159, hsync_rise, hsync_fall, paddle2_vpos, _v256, b2, c2, d2, _vpad2);
 
-/* verilator lint_off UNUSED */  
-wire h3a_q;
-/* verilator lint_on UNUSED */  
+reg h3a_q = 1'b0;
 wire h3a__q;
-ls74 h3a(h4, h128, 1'b1, _attract, h3a_q, h3a__q);
+// h4 rises only as the low counter bits increment 3 -> 4.
+always @(negedge clk7_159 or negedge _attract) begin
+    if (!_attract) h3a_q <= 1'b1;
+    else if (h4_rise) h3a_q <= h128;
+end
+assign h3a__q = ~h3a_q;
 
 wire g3c_out;
 ls00 g3c(h128, h3a__q, g3c_out);
