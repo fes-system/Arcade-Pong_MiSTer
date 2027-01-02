@@ -30,12 +30,12 @@
 
 module ball_horizontal
 (
-    input wire _h256, vreset, rst_speed, hit_sound, _hit2, sc, attract, _hit1, _hblank, clk7_159, _attract, serve,
+    input wire _h256, vreset, hreset, h_terminal, rst_speed, hit_sound, _hit2, sc, attract, _hit1, _hblank, clk7_159, _attract, serve,
     output wire l, r, _hvid
 );
 
 wire move, aa, ba;
-ball_horizontal_move        ball_hor_mov(_h256, vreset, rst_speed, hit_sound, move);
+ball_horizontal_move        ball_hor_mov(clk7_159, hreset, h_terminal, _h256, vreset, rst_speed, hit_sound, move);
 ball_horizontal_direction   ball_hor_dir(move, _hit2, sc, attract, _hit1, l, r, aa, ba);
 ball_horizontal_video       ball_hor_video(aa, ba, _hblank, clk7_159, _attract, serve, _hvid);
 

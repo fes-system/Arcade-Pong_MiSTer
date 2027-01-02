@@ -30,7 +30,7 @@
 
 module ball_horizontal_move
 (
-    input wire _h256, vreset, rst_speed, hit_sound,
+    input wire clk7_159, hreset, h_terminal, _h256, vreset, rst_speed, hit_sound,
     output wire move
 );
 
@@ -59,14 +59,19 @@ ls00 h1c(vreset, h1d_to_h1c, h1c_to_h2b);
 wire h1b_to_h2a;
 ls00 h1b(h1a_out, vreset, h1b_to_h2a);
 
-wire g1c_out;
-ls02 g1c(_h256, vreset, g1c_out);
-
-wire unused4, h2b_out;
-ls107 h2b(g1c_out, h1c_to_h2b, 1'b1, move, h2b_out, unused4);
-
-wire unused5, h2a_to_h4a;
-ls107 h2a(g1c_out, h1b_to_h2a, h2b_out, 1'b0, h2a_to_h4a, unused5);
+// This falling edge happens at horizontal reset when the old
+// h256 is high and the old vertical reset is low. Use those pre-edge values,
+// so the vertical counter and hcounter can update on the same master edge.
+wire g1c_fall = h_terminal && !hreset && !_h256 && !vreset;
+reg h2b_out = 1'b0, h2a_to_h4a = 1'b0;
+always @(posedge clk7_159 or negedge h1c_to_h2b) begin
+    if (!h1c_to_h2b) h2b_out <= 1'b0;
+    else if (g1c_fall) h2b_out <= move ? ~h2b_out : 1'b1;
+end
+always @(posedge clk7_159 or negedge h1b_to_h2a) begin
+    if (!h1b_to_h2a) h2a_to_h4a <= 1'b0;
+    else if (g1c_fall && h2b_out) h2a_to_h4a <= 1'b1;
+end
 
 ls00 h4a(h2b_out, h2a_to_h4a, move);
 

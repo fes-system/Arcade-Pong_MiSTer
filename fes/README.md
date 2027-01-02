@@ -13,5 +13,8 @@ Launch with the Pong MRA and use Start to play.
 - The TTL model files declare nets before first use. The LS93 counters and
   player score counters use a single input clock instead of ripple clocks;
   the reset and score behavior is checked in `sim/behavior_tb.sv`.
+- The vertical counter, paddle H3A and horizontal ball-motion state use
+  master-clock enables in place of selected derived clocks. Their original
+  event-clock behavior is checked in `sim/clocking_tb.sv`.
 - The analog gamepad interface supplies both paddles through each
   player's left stick. The MRA identifies the board and needs no ROM.

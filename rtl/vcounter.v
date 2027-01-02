@@ -30,7 +30,7 @@
 
 module vcounter
 (
-  input wire hreset,
+  input wire clk7_159, hreset, h_terminal,
   output wire v1, v2, v4, v8, v16, v32, v64, v128, v256, _v256, vreset, _vreset
 );
 
@@ -50,16 +50,18 @@ initial vcnt = 9'd0;
 
 assign { _v256, v256, v128, v64, v32, v16, v8, v4, v2, v1 } = { ~vcnt[8], vcnt[8], vcnt[7], vcnt[6], vcnt[5], vcnt[4], vcnt[3], vcnt[2], vcnt[1], vcnt[0] };
 
-always @(negedge hreset or posedge vreset) begin
-  if (vreset)
-    vcnt <= 9'd0;
-  else
-    vcnt <= vcnt + 1'b1;
-end
-
+// hreset is a registered one-cycle pulse derived from h_terminal.
+// Reproduce its rising and falling events on the master clock instead of
+// using hreset as a clock; assert vertical reset and clear the count together.
 reg rst;
-always @(posedge hreset) begin
-  rst <= (vcnt == 9'd261);
+always @(posedge clk7_159) begin
+  if (!hreset && h_terminal) begin
+    rst <= (vcnt == 9'd261);
+    if (vcnt == 9'd261)
+      vcnt <= 9'd0;
+  end else if (hreset && !h_terminal && !rst) begin
+    vcnt <= vcnt + 1'b1;
+  end
 end
 
 assign vreset = rst;
