@@ -30,17 +30,22 @@
 
 module ball_vertical_counter
 (
-    input wire _hsync, _vblank, ab, bb, cb, db,
+    input wire clk7_159, _hsync, _vblank, ab, bb, cb, db,
     output wire vball16, vball32, vball240, _vvid, vvid
 );
+
+// Detect each hsync rising event on the next master-clock edge.
+reg old_hsync = 1'b1;
+always @(posedge clk7_159) old_hsync <= _hsync;
+wire hsync_rise = _hsync && !old_hsync;
 
 // FES: declare signals before first use for Quartus Pro.
 wire b2b_out;
 wire b3_carry, /* verilator lint_off UNUSED */ b3qa, b3qb /* verilator lint_on UNUSED */, b3qc, b3qd;
-dm9316 b3(_hsync, 1'b1, ab, bb, cb, db, b2b_out, 1'b1, _vblank, b3qa, b3qb, b3qc, b3qd, b3_carry);
+dm9316_ce b3(clk7_159, hsync_rise, 1'b1, ab, bb, cb, db, b2b_out, 1'b1, _vblank, b3qa, b3qb, b3qc, b3qd, b3_carry);
 
 wire a3_carry, a3qa, a3qb, /* verilator lint_off UNUSED */ a3qc, a3qd /* verilator lint_on UNUSED */;
-dm9316 a3(_hsync, 1'b1, 1'b0, 1'b0, 1'b0, 1'b0, b2b_out, b3_carry, 1'b1, a3qa, a3qb, a3qc, a3qd, a3_carry);
+dm9316_ce a3(clk7_159, hsync_rise, 1'b1, 1'b0, 1'b0, 1'b0, 1'b0, b2b_out, b3_carry, 1'b1, a3qa, a3qb, a3qc, a3qd, a3_carry);
 
 ls00 b2b(a3_carry, b3_carry, b2b_out);
 

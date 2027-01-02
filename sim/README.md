@@ -35,3 +35,21 @@ python3 "$FES/sources/misteross/scripts/verilator_jobs.py" run --stay --jobs 2 \
 
 The same command runs the vertical-blank comparison: replace `clocking_tb`
 with `vblank_tb` in the top, source filename and executable.
+
+The same command runs the 9316 counter comparison: replace `clocking_tb`
+with `dm9316_tb` in the top, source filename and executable.
+
+`paired_tb.sv` compares the whole board with fork commit `baae85bed895963ab85d27e0cc74472876384281`,
+including adaptive paddles and collision counts. With that commit extracted into
+an owned `REF` folder, and owned empty `REFNS` and `OUT` folders:
+
+```sh
+python3 sim/namespace_reference.py --reference "$REF" --output "$REFNS"
+python3 "$FES/sources/misteross/scripts/verilator_jobs.py" run --stay --jobs 2 \
+  --label pong-paired -- bash -c '
+    set -e
+    verilator --binary --timing -Wno-fatal --top-module paired_tb -j 2 \
+      --Mdir "$3" "$1/sim/paired_tb.sv" "$1"/rtl/*.v "$2"/*.v
+    "$3/Vpaired_tb"
+  ' -- "$PWD" "$REFNS" "$OUT"
+```

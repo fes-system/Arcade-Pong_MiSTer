@@ -97,3 +97,20 @@ png_jkff ff3(_clk, ~c6, ~c5, 1'b1, _clr, qc, _qc);
 png_jkff ff4(_clk, ~c8, ~c7, 1'b1, _clr, qd, _qd);
 
 endmodule
+
+// SPDX-License-Identifier: MIT
+// Synchronous 9316 with an explicit input-clock enable.
+`default_nettype none
+module dm9316_ce(input wire clk, edge_enable, _clr, a, b, c, d, _load, en_p, en_t,
+                 output wire qa, qb, qc, qd, carry);
+  reg [3:0] q = 0;
+  assign {qd,qc,qb,qa} = q;
+  assign carry = en_t && (&q);
+  always @(posedge clk or negedge _clr) begin
+    if (!_clr) q <= 0;
+    else if (edge_enable) begin
+      if (!_load) q <= {d,c,b,a};
+      else if (en_p && en_t) q <= q+1'b1;
+    end
+  end
+endmodule
