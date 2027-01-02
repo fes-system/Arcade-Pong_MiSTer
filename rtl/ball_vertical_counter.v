@@ -31,7 +31,7 @@
 module ball_vertical_counter
 (
     input wire clk7_159, hsync_rise, _vblank, ab, bb, cb, db,
-    output wire vball16, vball32, vball240, _vvid, vvid
+    output wire vball16, vball32, vball240, vball240_rise, _vvid, vvid
 );
 
 // FES: declare signals before first use for Quartus Pro.
@@ -39,7 +39,7 @@ wire b2b_out;
 wire b3_carry, /* verilator lint_off UNUSED */ b3qa, b3qb /* verilator lint_on UNUSED */, b3qc, b3qd;
 dm9316_ce b3(clk7_159, hsync_rise, 1'b1, ab, bb, cb, db, b2b_out, 1'b1, _vblank, b3qa, b3qb, b3qc, b3qd, b3_carry);
 
-wire a3_carry, a3qa, a3qb, /* verilator lint_off UNUSED */ a3qc, a3qd /* verilator lint_on UNUSED */;
+wire a3_carry, a3qa, a3qb, a3qc, a3qd;
 dm9316_ce a3(clk7_159, hsync_rise, 1'b1, 1'b0, 1'b0, 1'b0, 1'b0, b2b_out, b3_carry, 1'b1, a3qa, a3qb, a3qc, a3qd, a3_carry);
 
 ls00 b2b(a3_carry, b3_carry, b2b_out);
@@ -50,6 +50,8 @@ ls10 e2b(a3_carry, b3qd, b3qc, e2b_out);
 ls02 d2d(e2b_out, e2b_out, vvid);
 
 assign _vvid = e2b_out;
+// The high counter reaches 15 on this enabled 14 -> 15 transition.
+assign vball240_rise = hsync_rise && a3qd && a3qc && a3qb && !a3qa && b3_carry;
 assign vball240 = a3_carry;
 assign vball16 = a3qa;
 assign vball32 = a3qb;

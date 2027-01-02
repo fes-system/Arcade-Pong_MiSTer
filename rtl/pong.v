@@ -79,13 +79,13 @@ wire sc, hit_sound;
 wire hit, _hit, _hit1, _hit2;
 wire _miss, stop_g, score;
 wire left, right, _hvid;
-wire vball16, vball32, vball240, _vvid, vvid;
+wire vball16, vball32, vball240, vball240_rise, _vvid, vvid;
 wire _srst, srst, rst_speed, attract, _attract, serve, _serve;
 wire pad1, b1, c1, d1;
 wire pad2, b2, c2, d2;
 
 // sound
-sound snd(clk7_159, _miss, v32, vball16, _hit, vball240, _serve, vvid, vball32, _attract, vblank_fall, sc, hit_sound, sound_out);
+sound snd(clk7_159, _miss, v32, vball16, _hit, vball240_rise, _serve, vvid, vball32, _attract, vblank_fall, sc, hit_sound, sound_out);
 
 // video
 video v(score, _hsync, _vsync, pad1, pad2, net, _hvid, _vvid, score_1_2k, sync_2_2k, pads_net_1k, _hit, _hit2, hit, _hit1);
@@ -100,7 +100,7 @@ score s(dip_sw, _hvid, hblank, _attract, left, right, srst, _srst, h4, h8, h16, 
 ball_horizontal bal_hor(_h256, vreset, hreset, h_terminal, rst_speed, hit_sound, _hit2, sc, attract, _hit1, _hblank, clk7_159, _attract, serve, left, right, _hvid);
 
 // ball vertical
-ball_vertical bal_ver(clk7_159, vblank_fall, hsync_rise, _vblank, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit, vball16, vball32, vball240, _vvid, vvid);
+ball_vertical bal_ver(clk7_159, vblank_fall, hsync_rise, _vblank, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit, vball16, vball32, vball240, vball240_rise, _vvid, vvid);
 
 // game control
 game_control game_control(clk7_159, _miss, stop_g, pad1, coin_sw, _srst, srst, rst_speed, attract, _attract, serve, _serve);

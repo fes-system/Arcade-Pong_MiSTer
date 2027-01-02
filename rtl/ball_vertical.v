@@ -31,11 +31,11 @@
 module ball_vertical
 (
     input wire  clk7_159, vblank_fall, hsync_rise, _vblank, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit,
-    output wire vball16, vball32, vball240, _vvid, vvid
+    output wire vball16, vball32, vball240, vball240_rise, _vvid, vvid
 );
 
 wire ab, bb, cb, db;
 ball_vertical_move bal_vert_move(clk7_159, vblank_fall, vvid, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit, ab, bb, cb, db);
-ball_vertical_counter bal_vert(clk7_159, hsync_rise, _vblank, ab, bb, cb, db, vball16, vball32, vball240, _vvid, vvid);
+ball_vertical_counter bal_vert(clk7_159, hsync_rise, _vblank, ab, bb, cb, db, vball16, vball32, vball240, vball240_rise, _vvid, vvid);
 
 endmodule

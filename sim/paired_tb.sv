@@ -39,7 +39,7 @@ module paired_tb;
     if (old.n.f3b.q !== candidate.n.f3b.q) $fatal(1,"STATE n.f3b.q sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.n.f3b.q,candidate.n.f3b.q);
     if (old.snd.g4.counter !== candidate.snd.g4.counter) $fatal(1,"STATE snd.g4.counter sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.snd.g4.counter,candidate.snd.g4.counter);
     if (old.snd.g4.out !== candidate.snd.g4.out) $fatal(1,"STATE snd.g4.out sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.snd.g4.out,candidate.snd.g4.out);
-    if (old.snd.c2a.q !== candidate.snd.c2a.q) $fatal(1,"STATE snd.c2a.q sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.snd.c2a.q,candidate.snd.c2a.q);
+    if (old.snd.c2a.q !== candidate.snd.c2a_q) $fatal(1,"STATE snd.c2a.q sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.snd.c2a.q,candidate.snd.c2a_q);
     if (old.snd.f3a.q !== candidate.snd.f3a_q) $fatal(1,"STATE snd.f3a.q sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.snd.f3a.q,candidate.snd.f3a_q);
     if (old.game_control.f4.counter !== candidate.game_control.f4.counter) $fatal(1,"STATE game_control.f4.counter sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.game_control.f4.counter,candidate.game_control.f4.counter);
     if (old.game_control.f4.out !== candidate.game_control.f4.out) $fatal(1,"STATE game_control.f4.out sample=%0d frame=%0d h=%0d v=%0d old=%h candidate=%h",samples,frames,old.hc.hcnt,old.vc.vcnt,old.game_control.f4.out,candidate.game_control.f4.out);
