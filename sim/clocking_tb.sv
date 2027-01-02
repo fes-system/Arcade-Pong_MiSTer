@@ -5,7 +5,7 @@ module clocking_tb;
   reg clk=0, attract_n=1, hit_sound=0, rst_speed=1;
   always #5 clk=~clk;
   wire h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise;
-  hcounter hc(clk,h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise);
+  hcounter hc(clk,h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise,);
 
   // Reference vertical counter from before the clock-enable conversion.
   reg [8:0] old_vcnt=0;
@@ -22,7 +22,7 @@ module clocking_tb;
   wire old_h3a, old_h3a_n;
   ls74 old_h3(h4,h128,1'b1,attract_n,old_h3a,old_h3a_n);
   wire b1,c1,d1,pad1,b2,c2,d2,pad2;
-  paddles new_pad(clk,h4_rise,8'd0,8'd0,1'b0,1'b1,attract_n,h128,h256,hn256,
+  paddles new_pad(clk,h4_rise,8'd0,8'd0,1'b0,1'b0,1'b1,attract_n,h128,h256,hn256,
                   b1,c1,d1,pad1,b2,c2,d2,pad2);
 
   wire old_move,new_move;

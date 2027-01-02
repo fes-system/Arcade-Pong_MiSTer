@@ -45,15 +45,15 @@ module pong(
 
 // hcounter
 /* verilator lint_off UNUSED */  
-wire h1, h2, h4, h8, h16, h32, h64, h128, h256, _h256, hreset, _hreset, h_terminal, h4_rise;
+wire h1, h2, h4, h8, h16, h32, h64, h128, h256, _h256, hreset, _hreset, h_terminal, h4_rise, h32_toggle;
   /* verilator lint_on UNUSED */  
 //wire [8:0] hcnt;
 //assign hcnt = { h256, h128, h64, h32, h16, h8, h4, h2, h1 };
-hcounter hc(clk7_159, h1, h2, h4, h8, h16, h32, h64, h128, h256, _h256, hreset, _hreset, h_terminal, h4_rise);
+hcounter hc(clk7_159, h1, h2, h4, h8, h16, h32, h64, h128, h256, _h256, hreset, _hreset, h_terminal, h4_rise, h32_toggle);
 
 // hsync
-wire _hblank;
-hsync hs(clk7_159, _hreset, h16, h32, h64, hblank, _hblank, _hsync);
+wire _hblank, hsync_rise, hsync_fall;
+hsync hs(clk7_159, _hreset, h16, h32, h64, h32_toggle, hblank, _hblank, _hsync, hsync_rise, hsync_fall);
 assign hsync = ~_hsync;
 
 // vcounter
@@ -100,12 +100,12 @@ score s(dip_sw, _hvid, hblank, _attract, left, right, srst, _srst, h4, h8, h16, 
 ball_horizontal bal_hor(_h256, vreset, hreset, h_terminal, rst_speed, hit_sound, _hit2, sc, attract, _hit1, _hblank, clk7_159, _attract, serve, left, right, _hvid);
 
 // ball vertical
-ball_vertical bal_ver(clk7_159, vblank_fall, _hsync, _vblank, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit, vball16, vball32, vball240, _vvid, vvid);
+ball_vertical bal_ver(clk7_159, vblank_fall, hsync_rise, _vblank, _hit, d1, _h256, d2, h256, c1, c2, b2, b1, attract, hit, vball16, vball32, vball240, _vvid, vvid);
 
 // game control
 game_control game_control(clk7_159, _miss, stop_g, pad1, coin_sw, _srst, srst, rst_speed, attract, _attract, serve, _serve);
 
 // paddles
-paddles paddles(clk7_159, h4_rise, paddle1_vpos, paddle2_vpos, _hsync, _v256, _attract, h128, h256, _h256, b1, c1, d1, pad1, b2, c2, d2, pad2);
+paddles paddles(clk7_159, h4_rise, paddle1_vpos, paddle2_vpos, hsync_rise, hsync_fall, _v256, _attract, h128, h256, _h256, b1, c1, d1, pad1, b2, c2, d2, pad2);
 
 endmodule

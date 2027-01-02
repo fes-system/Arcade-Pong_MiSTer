@@ -5,21 +5,18 @@ module dm9316_tb;
  reg clk=0, clr_n=1;
  reg [31:0] random_state=32'h29e31c47;
  always #5 clk=~clk;
- wire h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise;
- hcounter hc(clk,h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise);
- wire hblank,hnblank,hs_n;
- hsync hs(clk,hnr,h16,h32,h64,hblank,hnblank,hs_n);
- reg old_hs=1;
- always @(posedge clk) old_hs<=hs_n;
- wire ce=hs_n && !old_hs;
+ wire h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise,h32_toggle;
+ hcounter hc(clk,h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise,h32_toggle);
+ wire hblank,hnblank,hs_n,ce,hs_fall;
+ hsync hs(clk,hnr,h16,h32,h64,h32_toggle,hblank,hnblank,hs_n,ce,hs_fall);
  wire [4:0] reference,candidate;
  dm9316 old_counter(hs_n,clr_n,random_state[0],random_state[1],random_state[2],random_state[3],
                    random_state[4],random_state[5],random_state[6],reference[0],reference[1],reference[2],reference[3],reference[4]);
  dm9316_ce new_counter(clk,ce,clr_n,random_state[0],random_state[1],random_state[2],random_state[3],
                      random_state[4],random_state[5],random_state[6],candidate[0],candidate[1],candidate[2],candidate[3],candidate[4]);
  integer samples=0,events=0;
+ always @(negedge clk) if(ce) events=events+1;
  always @(posedge clk) begin
-   if(ce) events=events+1;
    #1;
    if(reference !== candidate)
      $fatal(1,"9316 mismatch sample=%0d h=%0d old=%b new=%b",samples,hc.hcnt,reference,candidate);

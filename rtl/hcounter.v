@@ -31,7 +31,7 @@
 module hcounter
 (
   input wire clk7_159,
-  output wire h1, h2, h4, h8, h16, h32, h64, h128, h256, _h256, hreset, _hreset, h_terminal, h4_rise
+  output wire h1, h2, h4, h8, h16, h32, h64, h128, h256, _h256, hreset, _hreset, h_terminal, h4_rise, h32_toggle
 );
 
 /*
@@ -66,6 +66,7 @@ initial rst = 1'b0;
 assign h_terminal = (hcnt == 9'd454);
 // The next falling master edge increments h4 when the low bits are 3.
 assign h4_rise = !hreset && (hcnt[2:0] == 3'd3);
+assign h32_toggle = !hreset && (hcnt[4:0] == 5'd31);
 always @(posedge clk7_159) begin
     rst <= h_terminal;
 end

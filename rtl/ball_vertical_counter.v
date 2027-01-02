@@ -30,14 +30,9 @@
 
 module ball_vertical_counter
 (
-    input wire clk7_159, _hsync, _vblank, ab, bb, cb, db,
+    input wire clk7_159, hsync_rise, _vblank, ab, bb, cb, db,
     output wire vball16, vball32, vball240, _vvid, vvid
 );
-
-// Detect each hsync rising event on the next master-clock edge.
-reg old_hsync = 1'b1;
-always @(posedge clk7_159) old_hsync <= _hsync;
-wire hsync_rise = _hsync && !old_hsync;
 
 // FES: declare signals before first use for Quartus Pro.
 wire b2b_out;

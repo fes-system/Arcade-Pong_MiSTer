@@ -30,15 +30,15 @@
 
 module paddles
 (
-    input wire clk7_159, h4_rise, input wire [7:0] paddle1_vpos, input wire [7:0] paddle2_vpos, input wire _hsync, _v256, _attract, h128, h256, _h256,
+    input wire clk7_159, h4_rise, input wire [7:0] paddle1_vpos, input wire [7:0] paddle2_vpos, input wire hsync_rise, hsync_fall, _v256, _attract, h128, h256, _h256,
     output wire b1, c1, d1, pad1, b2, c2, d2, pad2 
 );
 
 wire _vpad1;
-paddle p1(paddle1_vpos, _hsync, _v256, b1, c1, d1, _vpad1);
+paddle p1(clk7_159, hsync_rise, hsync_fall, paddle1_vpos, _v256, b1, c1, d1, _vpad1);
 
 wire _vpad2;
-paddle p2(paddle2_vpos, _hsync, _v256, b2, c2, d2, _vpad2);
+paddle p2(clk7_159, hsync_rise, hsync_fall, paddle2_vpos, _v256, b2, c2, d2, _vpad2);
 
 reg h3a_q = 1'b0;
 wire h3a__q;

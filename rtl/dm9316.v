@@ -106,7 +106,7 @@ module dm9316_ce(input wire clk, edge_enable, _clr, a, b, c, d, _load, en_p, en_
   reg [3:0] q = 0;
   assign {qd,qc,qb,qa} = q;
   assign carry = en_t && (&q);
-  always @(posedge clk or negedge _clr) begin
+  always @(negedge clk or negedge _clr) begin
     if (!_clr) q <= 0;
     else if (edge_enable) begin
       if (!_load) q <= {d,c,b,a};

@@ -40,7 +40,8 @@ The same command runs the 9316 counter comparison: replace `clocking_tb`
 with `dm9316_tb` in the top, source filename and executable.
 
 `paired_tb.sv` compares the whole board with fork commit `baae85bed895963ab85d27e0cc74472876384281`,
-including adaptive paddles and collision counts. With that commit extracted into
+including adaptive paddles and collision counts. `hsync_tb.sv` checks the
+predicted sync edges and paddle control changes just after the sampling edge. With that commit extracted into
 an owned `REF` folder, and owned empty `REFNS` and `OUT` folders:
 
 ```sh
@@ -53,3 +54,6 @@ python3 "$FES/sources/misteross/scripts/verilator_jobs.py" run --stay --jobs 2 \
     "$3/Vpaired_tb"
   ' -- "$PWD" "$REFNS" "$OUT"
 ```
+
+To run the sync and paddle boundary check, use the same paired command with
+`hsync_tb` in the top, source filename and executable.

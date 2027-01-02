@@ -5,7 +5,7 @@ module vblank_tb;
   reg clk=0, vvid=0, hit_n=1, serve_n=1;
   always #5 clk=~clk;
   wire h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise;
-  hcounter hc(clk,h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise);
+  hcounter hc(clk,h1,h2,h4,h8,h16,h32,h64,h128,h256,hn256,hr,hnr,hterm,h4_rise,);
   wire [10:0] v;
   vcounter vc(clk,hr,hterm,v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7],v[8],v[9],v[10],);
   wire vblank,vblank_n,vs_n,vblank_fall;

@@ -87,8 +87,8 @@ module paired_tb;
          candidate._hvid,candidate._vvid,candidate.left,candidate.right,candidate.attract,candidate.serve,candidate._hit1,candidate._hit2,candidate.sc,candidate._miss,candidate.stop_g,
          candidate.s.s1a,candidate.s.s1b,candidate.s.s1c,candidate.s.s1d,candidate.s.s1e,candidate.s.s2a,candidate.s.s2b,candidate.s.s2c,candidate.s.s2d,candidate.s.s2e,
          candidate.bal_hor.ball_hor_mov.f1.q0,candidate.bal_hor.ball_hor_mov.f1.q1,candidate.bal_hor.ball_hor_mov.f1.q2,candidate.bal_hor.ball_hor_mov.f1.q3,
-         candidate.paddles.p1.a8_9.q0,candidate.paddles.p1.a8_9.q1,candidate.paddles.p1.a8_9.q2,candidate.paddles.p1.a8_9.q3,
-         candidate.paddles.p2.a8_9.q0,candidate.paddles.p2.a8_9.q1,candidate.paddles.p2.a8_9.q2,candidate.paddles.p2.a8_9.q3}) begin
+         candidate.paddles.p1.paddle_count[0],candidate.paddles.p1.paddle_count[1],candidate.paddles.p1.paddle_count[2],candidate.paddles.p1.paddle_count[3],
+         candidate.paddles.p2.paddle_count[0],candidate.paddles.p2.paddle_count[1],candidate.paddles.p2.paddle_count[2],candidate.paddles.p2.paddle_count[3]}) begin
        $display("FIRST DIFFERENCE sample=%0d frame=%0d old_h=%0d new_h=%0d old_v=%0d new_v=%0d old_vreset=%b new_vreset=%b",samples,frames,old.hc.hcnt,candidate.hc.hcnt,old.vc.vcnt,candidate.vc.vcnt,old.vc.vreset,candidate.vc.vreset);
        $display("old output=%b rgb=%h%h%h new output=%b rgb=%h%h%h",o[10:0],or_,og,ob,n[10:0],nr,ng,nb);
        $display("old pad=%b%b hit=%b%b ball=%b%b dir=%b%b attract=%b serve=%b score=%b%b%b%b%b/%b%b%b%b%b",old.pad1,old.pad2,old._hit1,old._hit2,old._hvid,old._vvid,old.left,old.right,old.attract,old.serve,old.s.s1e,old.s.s1d,old.s.s1c,old.s.s1b,old.s.s1a,old.s.s2e,old.s.s2d,old.s.s2c,old.s.s2b,old.s.s2a);

@@ -30,7 +30,7 @@
 
 module paddle
 (
-    input wire [7:0] paddle_vpos, input wire _hsync, _v256,
+    input wire clk7_159, hsync_rise, hsync_fall, input wire [7:0] paddle_vpos, input wire _v256,
     output wire b, c, d, _vpad
 );
 
@@ -38,11 +38,14 @@ module paddle
 wire a7a_b_out;
 wire a9_b9_out;
 reg trigger;
-wire b7b_c_out;
-ls00 b7b_c(_hsync, a7a_b_out, b7b_c_out);
-
-wire a8_9_qa, a8_9_qb, a8_9_qc, a8_9_qd;
-ls93 a8_9(b7b_c_out, 1'b0, a9_b9_out, a9_b9_out, a8_9_qa, a8_9_qb, a8_9_qc, a8_9_qd);
+// Count hsync rises and saturate exactly as the original gated LS93.
+reg [3:0] paddle_count = 0;
+wire a8_9_qa = paddle_count[0], a8_9_qb = paddle_count[1];
+wire a8_9_qc = paddle_count[2], a8_9_qd = paddle_count[3];
+always @(negedge clk7_159 or posedge a9_b9_out) begin
+    if (a9_b9_out) paddle_count <= 0;
+    else if (hsync_rise && paddle_count != 4'd15) paddle_count <= paddle_count + 1'b1;
+end
 
 ls20 a7a_b(a8_9_qa, a8_9_qb, a8_9_qc, a8_9_qd, a7a_b_out);
 
@@ -59,10 +62,11 @@ assign _vpad = b7a_d_out;
 
 assign a9_b9_out = trigger;
 
-// Simulate 555 timer to position paddle vertical position
+// Simulate the 555 timer, sampling the control on the original hsync fall.
 reg [8:0] counter;
 
-always @(negedge _hsync) begin
+always @(negedge clk7_159) begin
+  if (hsync_fall) begin
     if (counter > 9'd0) begin
         counter <= counter - 9'd1;
         if (counter == 9'd1) begin
@@ -77,6 +81,7 @@ always @(negedge _hsync) begin
         trigger <= 1'b1;
 
     end
+  end
 end
 
 endmodule
