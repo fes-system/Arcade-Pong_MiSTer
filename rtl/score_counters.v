@@ -45,11 +45,26 @@ ls00 e1a(d1f_to_e1a, _attract, _missed);
 ls02 f5b(_missed, l, f5b_to_c7);
 ls02 f5a(_missed, r, f5a_to_d7);
 
-ls90 c7(f5b_to_c7, 1'b1, srst, srst, 1'b0, 1'b0, s1a, s1b, s1c, s1d);
-ls107 c8a(s1d, _srst, 1'b1, 1'b1, s1e, _s1e);
-
-ls90 d7(f5a_to_d7, 1'b1, srst, srst, 1'b0, 1'b0, s2a, s2b, s2c, s2d);
-ls107 c8b(s2d, _srst, 1'b1, 1'b1, s2e, _s2e);
+// FES: use one clocked counter per player instead of ripple clocks.
+// The carry toggles the tens bit on the same score pulse.
+reg [3:0] p1_digit = 4'd0, p2_digit = 4'd0;
+reg p1_tens = 1'b0, p2_tens = 1'b0;
+assign {s1d, s1c, s1b, s1a} = p1_digit;
+assign {s2d, s2c, s2b, s2a} = p2_digit;
+assign s1e = p1_tens;
+assign _s1e = ~p1_tens;
+assign s2e = p2_tens;
+assign _s2e = ~p2_tens;
+always @(negedge f5b_to_c7 or posedge srst) begin
+    if (srst) begin p1_digit <= 0; p1_tens <= 0; end
+    else if (p1_digit == 9) begin p1_digit <= 0; p1_tens <= ~p1_tens; end
+    else p1_digit <= p1_digit + 1'b1;
+end
+always @(negedge f5a_to_d7 or posedge srst) begin
+    if (srst) begin p2_digit <= 0; p2_tens <= 0; end
+    else if (p2_digit == 9) begin p2_digit <= 0; p2_tens <= ~p2_tens; end
+    else p2_digit <= p2_digit + 1'b1;
+end
 
 // stop_g signal handling
 // dip_sw[0] = 0 - 11 points
