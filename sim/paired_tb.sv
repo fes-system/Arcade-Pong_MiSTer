@@ -15,6 +15,22 @@ module paired_tb;
     .sound_out(n[6]),.hsync(n[7]),.vsync(n[8]),.hblank(n[9]),.vblank(n[10]),.r(nr),.g(ng),.b(nb));
   integer samples=0,frames=0,ball_y=999,last_y=128,target=128;
   integer old_hits1=0, old_hits2=0, new_hits1=0, new_hits2=0;
+  time last_hit_sound_rise=0;
+  integer sound_spans=0, carry_edges=0;
+  always @(posedge old.hit_sound) if(samples>100) begin
+    if (!old.h128 || !(old.pad1 || old.pad2))
+      $fatal(1,"sound hit rose outside a paddle region at h=%0d",old.hc.hcnt);
+    last_hit_sound_rise=$time;
+  end
+  always @(negedge old.hit_sound) if(last_hit_sound_rise!=0) begin
+    if (($time-last_hit_sound_rise) < 160)
+      $fatal(1,"sound hit was high for less than two master cycles");
+    sound_spans=sound_spans+1; last_hit_sound_rise=0;
+  end
+  always @(posedge old.vball240) if(samples>100) begin
+    if(old.hc.hcnt != 64) $fatal(1,"ball carry rose away from hsync at h=%0d",old.hc.hcnt);
+    carry_edges=carry_edges+1;
+  end
   always @(negedge old._hit1) old_hits1=old_hits1+1;
   always @(negedge old._hit2) old_hits2=old_hits2+1;
   always @(negedge candidate._hit1) new_hits1=new_hits1+1;
@@ -86,13 +102,14 @@ module paired_tb;
         {n[10:0],nr,ng,nb,candidate.hc.hcnt,candidate.vc.vcnt,candidate.pad1,candidate.pad2,candidate.b1,candidate.c1,candidate.d1,candidate.b2,candidate.c2,candidate.d2,
          candidate._hvid,candidate._vvid,candidate.left,candidate.right,candidate.attract,candidate.serve,candidate._hit1,candidate._hit2,candidate.sc,candidate._miss,candidate.stop_g,
          candidate.s.s1a,candidate.s.s1b,candidate.s.s1c,candidate.s.s1d,candidate.s.s1e,candidate.s.s2a,candidate.s.s2b,candidate.s.s2c,candidate.s.s2d,candidate.s.s2e,
-         candidate.bal_hor.ball_hor_mov.f1.q0,candidate.bal_hor.ball_hor_mov.f1.q1,candidate.bal_hor.ball_hor_mov.f1.q2,candidate.bal_hor.ball_hor_mov.f1.q3,
+         candidate.bal_hor.ball_hor_mov.effective_speed[0],candidate.bal_hor.ball_hor_mov.effective_speed[1],candidate.bal_hor.ball_hor_mov.effective_speed[2],candidate.bal_hor.ball_hor_mov.effective_speed[3],
          candidate.paddles.p1.paddle_count[0],candidate.paddles.p1.paddle_count[1],candidate.paddles.p1.paddle_count[2],candidate.paddles.p1.paddle_count[3],
          candidate.paddles.p2.paddle_count[0],candidate.paddles.p2.paddle_count[1],candidate.paddles.p2.paddle_count[2],candidate.paddles.p2.paddle_count[3]}) begin
        $display("FIRST DIFFERENCE sample=%0d frame=%0d old_h=%0d new_h=%0d old_v=%0d new_v=%0d old_vreset=%b new_vreset=%b",samples,frames,old.hc.hcnt,candidate.hc.hcnt,old.vc.vcnt,candidate.vc.vcnt,old.vc.vreset,candidate.vc.vreset);
        $display("old output=%b rgb=%h%h%h new output=%b rgb=%h%h%h",o[10:0],or_,og,ob,n[10:0],nr,ng,nb);
        $display("old pad=%b%b hit=%b%b ball=%b%b dir=%b%b attract=%b serve=%b score=%b%b%b%b%b/%b%b%b%b%b",old.pad1,old.pad2,old._hit1,old._hit2,old._hvid,old._vvid,old.left,old.right,old.attract,old.serve,old.s.s1e,old.s.s1d,old.s.s1c,old.s.s1b,old.s.s1a,old.s.s2e,old.s.s2d,old.s.s2c,old.s.s2b,old.s.s2a);
        $display("new pad=%b%b hit=%b%b ball=%b%b dir=%b%b attract=%b serve=%b score=%b%b%b%b%b/%b%b%b%b%b",candidate.pad1,candidate.pad2,candidate._hit1,candidate._hit2,candidate._hvid,candidate._vvid,candidate.left,candidate.right,candidate.attract,candidate.serve,candidate.s.s1e,candidate.s.s1d,candidate.s.s1c,candidate.s.s1b,candidate.s.s1a,candidate.s.s2e,candidate.s.s2d,candidate.s.s2c,candidate.s.s2b,candidate.s.s2a);
+       $display("speed old=%0d new=%0d hit old=%b new=%b rst old=%b new=%b",{old.bal_hor.ball_hor_mov.f1.q3,old.bal_hor.ball_hor_mov.f1.q2,old.bal_hor.ball_hor_mov.f1.q1,old.bal_hor.ball_hor_mov.f1.q0},candidate.bal_hor.ball_hor_mov.effective_speed,old.hit_sound,candidate.hit_sound,old.rst_speed,candidate.rst_speed);
        $fatal(1,"full-board divergence");
     end
     samples=samples+1;
@@ -105,6 +122,8 @@ module paired_tb;
     repeat(30000000) @(negedge clk7); #20;
     if (old_hits1 != new_hits1 || old_hits2 != new_hits2 || old_hits1 < 10 || old_hits2 < 10)
       $fatal(1,"collision counts old=%0d/%0d new=%0d/%0d",old_hits1,old_hits2,new_hits1,new_hits2);
+    if(sound_spans<5 || carry_edges<8) $fatal(1,"insufficient speed geometry coverage spans=%0d carries=%0d",sound_spans,carry_edges);
+    $display("PASS speed geometry sound_spans=%0d carry_edges=%0d",sound_spans,carry_edges);
     $display("PASS paired full-board samples=%0d frames=%0d collisions old=%0d/%0d new=%0d/%0d",samples,frames,old_hits1,old_hits2,new_hits1,new_hits2); $finish;
   end
 endmodule

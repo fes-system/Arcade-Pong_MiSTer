@@ -36,6 +36,8 @@ module clocking_tb;
       $fatal(1,"vertical counter mismatch at %0d",samples);
     if (new_pad.h3a_q !== old_h3a)
       $fatal(1,"H3A mismatch at %0d",samples);
+    if (new_m.effective_speed !== {old_m.f1.q3,old_m.f1.q2,old_m.f1.q1,old_m.f1.q0})
+      $fatal(1,"speed counter mismatch at %0d",samples);
     if (new_m.h2b_out !== old_m.h2b.q || new_m.h2a_to_h4a !== old_m.h2a.q || new_move !== old_move)
       $fatal(1,"horizontal motion mismatch at %0d h=%0d v=%0d",samples,hc.hcnt,old_vcnt);
     if (old_vreset) vertical_reset_samples=vertical_reset_samples+1;

@@ -36,11 +36,22 @@ module ball_horizontal_move
 
 // FES: declare signals before first use for Quartus Pro.
 wire e1c_out;
-wire e1d_to_f1;
-ls00 e1d(e1c_out, hit_sound, e1d_to_f1);
-
-wire unused2, unused3, qc, qd;
-ls93 f1(e1d_to_f1, 1'b0, rst_speed, rst_speed, unused2, unused3, qc, qd);
+wire qc, qd;
+reg [3:0] speed_count = 0;
+reg old_hit_sound = 1'b0;
+// A hit begins only in a paddle region (h128=1); hit_sound next falls
+// at the vertical-ball carry on hsync rise (h128=0). Its high pulse thus
+// spans a sampling edge. Look ahead so the new speed is visible at the
+// original hit edge, then commit it on the next master edge.
+wire [3:0] effective_speed = rst_speed ? 4'd0 :
+    ((hit_sound && !old_hit_sound && speed_count < 4'd12) ? speed_count + 1'b1 : speed_count);
+assign qc = effective_speed[2];
+assign qd = effective_speed[3];
+always @(posedge clk7_159) old_hit_sound <= hit_sound;
+always @(posedge clk7_159 or posedge rst_speed) begin
+    if (rst_speed) speed_count <= 0;
+    else speed_count <= effective_speed;
+end
 
 ls00 e1c(qc, qd, e1c_out);
 
